@@ -1,0 +1,12 @@
+{
+  "location": {"name": "Limassol", "latitude": 34.665861, "longitude": 33.031553},
+  "start_date": "2026-11-26",
+  "end_date": "2026-12-02",
+  "offset_before_days": 1,
+  "offset_after_days": 1,
+  "time_reference": "UTC",
+  "datasets": {"atmosphere": "auto", "marine": "auto"},
+  "credentials": {"cds": null, "marine": null},
+  "paths": {"data": "data", "output": "output"},
+  "search_radius_degrees": 0.5
+}

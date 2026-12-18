@@ -1,0 +1,11 @@
+# Source verification (18 December 2026)
+
+The supplied Google Maps short link redirects to `https://www.google.com/maps/search/34.665861,+33.031553`; the requested point is therefore 34.665861° N, 33.031553° E.
+
+The [CERRA catalogue](https://cds.climate.copernicus.eu/stac-browser/collections/reanalysis-cerra-single-levels) currently advertises data only through 30 September 2026. CERRA does not cover the requested period at the time of this check. [ERA5 single levels](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels) is the corresponding fallback; a one-hour, one-variable API download for 26 November 2026 succeeded. Availability changes over time and should be checked when running the workflow.
+
+The [Mediterranean wave reanalysis](https://data.marine.copernicus.eu/product/MEDSEA_MULTIYEAR_WAV_006_012/description) website advertised coverage through 31 October 2026; the Toolbox live catalogue returned 30 November 2026 at 23:00 UTC. Neither covers the full requested period. The [Mediterranean wave analysis/forecast](https://documentation.marine.copernicus.eu/PUM/CMEMS-MED-PUM-006-017.pdf) provides hourly analysis and a rolling archive; a small request from `cmems_mod_med_wav_anfc_4.2km_PT1H-i` for 26 November 2026 succeeded. The rolling archive and interim reanalysis may change. The [reanalysis manual](https://documentation.marine.copernicus.eu/PUM/CMEMS-MED-PUM-006-012.pdf) specifies `VHM0`, `VTM02`, `VTPK`, `VMDR`, `VHM0_SW1`, `VHM0_SW2`, `VHM0_WW`, `VSDX` and `VSDY`. Swell is partitioned into primary and secondary components, so any combined swell height must explicitly describe its derivation.
+
+According to [ECMWF's ERA5 data documentation](https://confluence.ecmwf.int/pages/viewpage.action?pageId=185086725), hourly reanalysis precipitation is accumulated over the hour ending at its validity time, including the preceding day for 00:00 UTC. It must not be differenced as a running daily accumulation. Relative humidity can be derived from 2 m temperature and dew point; the chosen formula and limitations need documenting. Wind direction should use the meteorological direction from which wind blows.
+
+The initial API probes tested one atmospheric variable and one marine variable at a single hour; they were not end-to-end validation. See the run outputs and test results for later validation.
