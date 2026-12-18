@@ -87,6 +87,8 @@ def load_config():
             timezone.utc
         )
 
+    # A half-open interval makes the inclusive final calendar date explicit.
+    # The final hourly timestamp is one hour before the exclusive stop.
     original = (midnight(start), midnight(end + timedelta(days=1)))
     expanded = (
         midnight(start - timedelta(days=c["offset_before_days"])),
@@ -182,6 +184,8 @@ def select_sources(c, window):
         )
     if not covers(stac_extent(ERA), start, last):
         fail("ERA5 catalogue does not cover the complete expanded window")
+    # Select one marine product for the entire interval, avoiding a hidden
+    # boundary between products with different provenance and update cycles.
     marine = c["datasets"]["marine"]
     extent = marine_extent(MY) if marine in ("auto", "reanalysis") else None
     if marine == "auto":
@@ -484,12 +488,17 @@ def process(c, orig, window, requests, marine, decision):
     t, dew, u, vv = v(a.t2m) - 273.15, v(a.d2m) - 273.15, v(a.u10), v(a.v10)
     # Bolton saturation vapour pressure approximation, over water.
     rh = 100 * np.exp(17.67 * dew / (dew + 243.5) - 17.67 * t / (t + 243.5))
+    # The components point east and north. Meteorological direction instead
+    # identifies the direction the wind comes from, clockwise from north.
     speed = np.hypot(u, vv)
     direction = (270 - np.degrees(np.arctan2(vv, u))) % 360
     direction[speed < 1e-12] = np.nan  # calm wind has no direction
     # Independent swell partitions carry additive spectral variance, so their
     # combined significant height is the root-sum-square of partition heights.
     sw1, sw2 = v(w.VHM0_SW1), v(w.VHM0_SW2)
+    # Keep conversions explicit: K to Celsius, Pa to hPa, and metres of
+    # water equivalent to millimetres. ERA5 precipitation is already hourly;
+    # it must not be differenced as a cumulative daily series.
     vals = {
         "air_temperature": (t, "degree_Celsius", "Air temperature at 2 m"),
         "relative_humidity": (
@@ -607,6 +616,8 @@ def process(c, orig, window, requests, marine, decision):
         },
         coords={"time": times},
     )
+    # Time bounds describe the preceding hour. Cell methods distinguish
+    # interval totals/maxima from the instantaneous variables at each hour.
     ds.time.attrs.update({"standard_name": "time", "bounds": "time_bounds"})
     ds["time_bounds"] = (
         ("time", "bounds"),

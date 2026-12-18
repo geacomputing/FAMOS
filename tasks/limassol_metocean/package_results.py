@@ -3,7 +3,7 @@
 # Special Research Scientist | Physical Oceanography
 # Oceanography Center
 # University of Cyprus
-"""Package the latest outputs, source downloads, and executable workflow."""
+"""Package only the requested results, source downloads, and download scripts."""
 
 import hashlib
 import json
@@ -52,31 +52,20 @@ def main():
         "sea_state.png",
     ):
         files.append((out / name, f"output/{name}"))
-    for name in (
-        "config.json",
-        "README.md",
-        "RESEARCH.md",
-        "requirements.txt",
-        "process_data.py",
-        "download_cds.py",
-        "download_marine.py",
-        "generate_plots.py",
-        "package_results.py",
-        "test_process_data.py",
-    ):
+    # Include the two generated scripts that reproduce the exact API requests.
+    # The rest of the repository and development files do not belong in the ZIP.
+    for name in ("download_cds.py", "download_marine.py"):
         files.append((ROOT / name, name))
     if len({name for _, name in files}) != len(files):
         raise ValueError("Archive paths are not unique")
 
-    # Record checksums inside the archive, then atomically replace an older ZIP
-    # only after the new ZIP passes its own CRC checks.
-    manifest = {name: sha256(path) for path, name in files}
+    # Replace the previous ZIP only after the newly written archive passes
+    # its CRC check. The metadata file already records source SHA-256 hashes.
     with zipfile.ZipFile(
         staging, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6
     ) as z:
         for path, name in files:
             z.write(path, name)
-        z.writestr("SHA256SUMS.json", json.dumps(manifest, indent=2) + "\n")
     with zipfile.ZipFile(staging) as z:
         bad = z.testzip()
         if bad:

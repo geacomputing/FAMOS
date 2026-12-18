@@ -17,4 +17,4 @@ The closest grid point within the configured bounding box for which every variab
 
 Test with `python -m unittest -v`. To verify a particular run, inspect its metadata, source coordinates, missing-value checks and raw files. The [research notes](RESEARCH.md) link the source documentation and describe the initial availability check. The live catalogue is authoritative over those dated notes.
 
-The ZIP contains the current CSV, NetCDF, metadata, plots, exact source downloads used by the run, configuration, scripts and SHA-256 checksums. It excludes credentials and unrelated old downloads. The gray plot background marks the original requested period; unshaded portions are configured offsets.
+The ZIP contains only the current CSV, NetCDF, metadata, plots, exact source downloads used by the run, and the two generated download scripts. Source SHA-256 checksums are recorded in the metadata. It excludes credentials, development files and unrelated old downloads. The gray plot background marks the original requested period; unshaded portions are configured offsets.

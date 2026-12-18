@@ -65,6 +65,8 @@ def main():
         axes[-1].set_xlabel("Time (UTC); shading marks the original requested period")
         return fig, axes
 
+    # Plot values directly, with no interpolation or smoothing. Each panel
+    # provides a quick visual check for outliers, gaps and event timing.
     fig, a = panel("atmosphere", 4)
     a[0].plot(time, df.air_temperature, color="#c04b39", label="Air temperature")
     a[0].set_ylabel("Temperature\n(°C)")
@@ -104,6 +106,8 @@ def main():
     fig.savefig(output / "wind.png")
     plt.close(fig)
 
+    # The swell trace combines the primary and secondary spectral partitions;
+    # the separate partition heights remain available in the data tables.
     fig, a = panel("sea state", 4)
     for key, label, colour in [
         ("significant_wave_height", "Total", "#246b8c"),
