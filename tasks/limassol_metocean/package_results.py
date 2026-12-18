@@ -25,8 +25,8 @@ def main():
     config = json.loads((ROOT / "config.json").read_text())
     out = ROOT / config["paths"]["output"]
     metadata = json.loads((out / "metadata.txt").read_text())
-    archive = out / "metocean_results.zip"
-    staging = out / "metocean_results.zip.tmp"
+    archive = ROOT / "metocean_results.zip"
+    staging = ROOT / "metocean_results.zip.tmp"
 
     # Only include raw files used in this run. This excludes obsolete downloads,
     # partial files, credentials, and other unrelated contents of the data tree.
