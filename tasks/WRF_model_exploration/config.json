@@ -1,0 +1,14 @@
+{
+  "latitude": 34.7071,
+  "longitude": 33.0226,
+  "start_date": null,
+  "end_date": null,
+  "timezone": "UTC",
+  "map_timestamp": null,
+  "map_extent": [32.6, 33.4, 34.45, 35.0],
+  "map_variable": "temperature_2m",
+  "dpi": 200,
+  "output_formats": ["png", "csv", "netcdf"],
+  "wind_reference": {"cyi": "grid", "dom": "grid"},
+  "calm_threshold_m_s": 0.1
+}

@@ -1,0 +1,7 @@
+input_data/*
+output_data/*
+metadata/*
+plots/*
+!plots/wrf_nested_domains.png
+__pycache__/
+*.py[cod]
